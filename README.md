@@ -1,41 +1,58 @@
-# Ankur Pratap Singh
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
+    <img alt="ANKUR, spelled out in contribution squares next to a pixel portrait" src="assets/hero-light.svg" width="100%">
+  </picture>
+</p>
 
-Full-stack developer in Delhi, India. I build for the web with TypeScript, React and Next.js, and I've made games in Unity and C#. **I am > I Was.**
+<p align="center">
+  <b>Ankur Pratap Singh</b> · Full-stack developer in Delhi, India · <b>I am &gt; I Was.</b>
+</p>
 
-<table>
-  <tr>
-    <td>
-      <a href="https://devankur.vercel.app/"><img src="https://devankur.vercel.app/opengraph-image" width="680" alt="ANKUR-01, the interactive portfolio console of Ankur Singh"></a>
-    </td>
-  </tr>
-  <tr>
-    <td>
-      <sub>Portfolio</sub>
-      <h3><a href="https://devankur.vercel.app/">▶ Boot ANKUR-01</a></h3>
-      A handheld console you play instead of read. Insert the cartridge and press start.
-    </td>
-  </tr>
-  <tr>
-    <td>
-      <sub>Start here</sub><br>
-      <a href="https://github.com/measymmetric/space-attack"><b>space-attack</b></a>, my first Unity game for mobile. More in the pinned repositories below.<br><br>
-      <sub>Elsewhere</sub><br>
-      <a href="https://www.linkedin.com/in/ankur-singh-3b736332/"><b>LinkedIn</b></a>
-    </td>
-  </tr>
-  <tr>
-    <td>
-      <sub>Web</sub><br>
-      <img src="https://skillicons.dev/icons?i=ts" height="36" alt="TypeScript">
-      <img src="https://skillicons.dev/icons?i=js" height="36" alt="JavaScript">
-      <img src="https://skillicons.dev/icons?i=react" height="36" alt="React">
-      <img src="https://skillicons.dev/icons?i=nextjs" height="36" alt="Next.js">
-      <img src="https://skillicons.dev/icons?i=nodejs" height="36" alt="Node.js"><br><br>
-      <sub>Games</sub><br>
-      <img src="https://skillicons.dev/icons?i=cs" height="36" alt="C#">
-      <img src="https://skillicons.dev/icons?i=unity" height="36" alt="Unity"><br><br>
-      <sub>Also</sub><br>
-      <img src="https://skillicons.dev/icons?i=py" height="36" alt="Python">&nbsp; <b>SQL</b>
-    </td>
-  </tr>
-</table>
+### about
+
+```text
+* a1f3c09 (HEAD -> main) building production web apps at Bell Immersive Technologies
+* 7d2e4b1 shipping features end to end: React and Next.js UI, Node.js APIs, PostgreSQL
+* 5c8a0f2 automating builds and deploys with GitHub Actions, Render and Vercel
+* 3b9e7d4 adding AI workflows with the Claude API
+* 2a6d1e9 made games in Unity and C#, starting with space-attack
+* 0f00001 init: MCA graduate, full-stack developer, 4+ years in
+```
+
+### portfolio
+
+<a href="https://devankur.vercel.app/"><img src="https://devankur.vercel.app/opengraph-image" width="100%" alt="ANKUR-01, the interactive portfolio console of Ankur Singh"></a>
+
+**[▶ Boot ANKUR-01](https://devankur.vercel.app/)**, a handheld console you play instead of read.
+
+### stack
+
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg">
+    <img alt="TypeScript, JavaScript, React, Next.js, Node.js, PostgreSQL, C#, Unity, Python" src="assets/stack-light.svg" width="100%">
+  </picture>
+</p>
+
+### stats
+
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg">
+    <img alt="Commits, pull requests, stars, current streak and longest streak as bars of contribution squares" src="assets/stats-light.svg" width="58%">
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/languages-dark.svg">
+    <img alt="Top languages as a grid of squares" src="assets/languages-light.svg" width="40%">
+  </picture>
+</p>
+
+### start here
+
+[**space-attack**](https://github.com/measymmetric/space-attack), my first Unity game for mobile. More in the pinned repositories below.
+
+[LinkedIn](https://www.linkedin.com/in/ankur-singh-3b736332/)
+
+<sub>Cards refresh every day from my real GitHub numbers.</sub>
+
