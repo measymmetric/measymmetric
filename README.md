@@ -13,7 +13,7 @@
 
 <picture><source media="(prefers-color-scheme: light)" srcset="profile/cards/projects-light.svg"><img src="profile/cards/projects-dark.svg" alt="Projects" width="100%"></picture>
 
-<a href="https://github.com/measymmetric/space-attack"><picture><source media="(prefers-color-scheme: light)" srcset="profile/cards/project-1-light.svg"><img src="profile/cards/project-1-dark.svg" alt="space-attack: My first Unity game for mobile." width="49%"></picture></a>
+<a href="https://github.com/measymmetric/space-attack"><picture><source media="(prefers-color-scheme: light)" srcset="profile/cards/project-1-light.svg"><img src="profile/cards/project-1-dark.svg" alt="space-attack: my first unity game for mobile" width="49%"></picture></a>
 <a href="https://github.com/measymmetric/Shooting-Range"><picture><source media="(prefers-color-scheme: light)" srcset="profile/cards/project-2-light.svg"><img src="profile/cards/project-2-dark.svg" alt="Shooting-Range: A shooting range game made in Unity." width="49%"></picture></a>
 
 <a href="https://github.com/measymmetric/Photobooth"><picture><source media="(prefers-color-scheme: light)" srcset="profile/cards/project-3-light.svg"><img src="profile/cards/project-3-dark.svg" alt="Photobooth: A photo booth project made in Unity." width="49%"></picture></a>
