@@ -1,0 +1,102 @@
+{
+ "username": "measymmetric",
+ "name": "ANKUR",
+ "fullName": "Ankur Pratap Singh",
+ "role": "Full stack developer who builds web apps and Unity games",
+ "location": "Delhi, India",
+ "about": [
+  {
+   "msg": "building production web apps at Bell Immersive Technologies",
+   "when": "today"
+  },
+  {
+   "msg": "adding AI workflows to my apps with the Claude API",
+   "when": "this week"
+  },
+  {
+   "msg": "shipped features end to end with React, Next.js, Node.js and PostgreSQL",
+   "when": "2026"
+  },
+  {
+   "msg": "automated builds and deploys with GitHub Actions, Render and Vercel",
+   "when": "2026"
+  },
+  {
+   "msg": "made games in Unity and C#, starting with space-attack",
+   "when": "2023"
+  },
+  {
+   "msg": "init: MCA graduate, full stack developer",
+   "when": "2022"
+  }
+ ],
+ "stack": [
+  "JavaScript",
+  "TypeScript",
+  "React",
+  "Next.js",
+  "Node.js",
+  "PostgreSQL",
+  "Python",
+  "C#",
+  "Unity",
+  "HTML",
+  "CSS",
+  "Git",
+  "GitHub Actions",
+  "Vercel",
+  "Render",
+  "Claude API"
+ ],
+ "projects": [
+  {
+   "name": "space-attack",
+   "link": "https://github.com/measymmetric/space-attack",
+   "description": "My first Unity game for mobile.",
+   "language": "C#",
+   "tags": [
+    "Unity",
+    "mobile"
+   ]
+  },
+  {
+   "name": "Shooting-Range",
+   "link": "https://github.com/measymmetric/Shooting-Range",
+   "description": "A shooting range game made in Unity.",
+   "language": "C#",
+   "tags": [
+    "Unity",
+    "MIT"
+   ]
+  },
+  {
+   "name": "Photobooth",
+   "link": "https://github.com/measymmetric/Photobooth",
+   "description": "A photo booth project made in Unity.",
+   "language": "C#",
+   "tags": [
+    "Unity"
+   ]
+  },
+  {
+   "name": "Bowling-3D",
+   "link": "https://github.com/measymmetric/Bowling-3D",
+   "description": "A 3D bowling game.",
+   "language": null,
+   "tags": [
+    "3D",
+    "MIT"
+   ]
+  }
+ ],
+ "links": [
+  {
+   "name": "GitHub",
+   "url": "https://github.com/measymmetric"
+  },
+  {
+   "name": "LinkedIn",
+   "url": "https://www.linkedin.com/in/ankur-singh-3b736332/"
+  }
+ ]
+}
