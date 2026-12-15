@@ -1,58 +1,27 @@
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
-    <img alt="ANKUR, spelled out in contribution squares next to a pixel portrait" src="assets/hero-light.svg" width="100%">
-  </picture>
-</p>
+<div align="center">
 
-<p align="center">
-  <b>Ankur Pratap Singh</b> · Full-stack developer in Delhi, India · <b>I am &gt; I Was.</b>
-</p>
+<picture><source media="(prefers-color-scheme: light)" srcset="profile/cards/header-light.svg"><img src="profile/cards/header-dark.svg" alt="Ankur Pratap Singh. Full stack developer who builds web apps and Unity games. Delhi, India." width="100%"></picture>
 
-### about
+<picture><source media="(prefers-color-scheme: light)" srcset="profile/cards/about-light.svg"><img src="profile/cards/about-dark.svg" alt="About me, as a git log" width="100%"></picture>
 
-```text
-* a1f3c09 (HEAD -> main) building production web apps at Bell Immersive Technologies
-* 7d2e4b1 shipping features end to end: React and Next.js UI, Node.js APIs, PostgreSQL
-* 5c8a0f2 automating builds and deploys with GitHub Actions, Render and Vercel
-* 3b9e7d4 adding AI workflows with the Claude API
-* 2a6d1e9 made games in Unity and C#, starting with space-attack
-* 0f00001 init: MCA graduate, full-stack developer, 4+ years in
-```
+<picture><source media="(prefers-color-scheme: light)" srcset="profile/cards/stack-light.svg"><img src="profile/cards/stack-dark.svg" alt="My stack: JavaScript, TypeScript, React, Next.js, Node.js, PostgreSQL, Python, C#, Unity, HTML, CSS, Git, GitHub Actions, Vercel, Render, Claude API" width="100%"></picture>
 
-### portfolio
+<picture><source media="(prefers-color-scheme: light)" srcset="profile/cards/stats-light.svg"><img src="profile/cards/stats-dark.svg" alt="My GitHub stats this year" width="49%"></picture>
+<picture><source media="(prefers-color-scheme: light)" srcset="profile/cards/languages-light.svg"><img src="profile/cards/languages-dark.svg" alt="The languages in my public repos" width="49%"></picture>
 
-<a href="https://devankur.vercel.app/"><img src="https://devankur.vercel.app/opengraph-image" width="100%" alt="ANKUR-01, the interactive portfolio console of Ankur Singh"></a>
+<picture><source media="(prefers-color-scheme: light)" srcset="profile/cards/streak-light.svg"><img src="profile/cards/streak-dark.svg" alt="My contributions over the last year" width="100%"></picture>
 
-**[▶ Boot ANKUR-01](https://devankur.vercel.app/)**, a handheld console you play instead of read.
+<picture><source media="(prefers-color-scheme: light)" srcset="profile/cards/projects-light.svg"><img src="profile/cards/projects-dark.svg" alt="Projects" width="100%"></picture>
 
-### stack
+<a href="https://github.com/measymmetric/space-attack"><picture><source media="(prefers-color-scheme: light)" srcset="profile/cards/project-1-light.svg"><img src="profile/cards/project-1-dark.svg" alt="space-attack: My first Unity game for mobile." width="49%"></picture></a>
+<a href="https://github.com/measymmetric/Shooting-Range"><picture><source media="(prefers-color-scheme: light)" srcset="profile/cards/project-2-light.svg"><img src="profile/cards/project-2-dark.svg" alt="Shooting-Range: A shooting range game made in Unity." width="49%"></picture></a>
 
-<p>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg">
-    <img alt="TypeScript, JavaScript, React, Next.js, Node.js, PostgreSQL, C#, Unity, Python" src="assets/stack-light.svg" width="100%">
-  </picture>
-</p>
+<a href="https://github.com/measymmetric/Photobooth"><picture><source media="(prefers-color-scheme: light)" srcset="profile/cards/project-3-light.svg"><img src="profile/cards/project-3-dark.svg" alt="Photobooth: A photo booth project made in Unity." width="49%"></picture></a>
+<a href="https://github.com/measymmetric/Bowling-3D"><picture><source media="(prefers-color-scheme: light)" srcset="profile/cards/project-4-light.svg"><img src="profile/cards/project-4-dark.svg" alt="Bowling-3D: A 3D bowling game." width="49%"></picture></a>
 
-### stats
+<a href="https://github.com/measymmetric"><picture><source media="(prefers-color-scheme: light)" srcset="profile/cards/link-github-light.svg"><img src="profile/cards/link-github-dark.svg" alt="GitHub" width="23%"></picture></a>
+<a href="https://www.linkedin.com/in/ankur-singh-3b736332/"><picture><source media="(prefers-color-scheme: light)" srcset="profile/cards/link-linkedin-light.svg"><img src="profile/cards/link-linkedin-dark.svg" alt="LinkedIn" width="23%"></picture></a>
 
-<p>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg">
-    <img alt="Commits, pull requests, stars, current streak and longest streak as bars of contribution squares" src="assets/stats-light.svg" width="58%">
-  </picture>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/languages-dark.svg">
-    <img alt="Top languages as a grid of squares" src="assets/languages-light.svg" width="40%">
-  </picture>
-</p>
+<picture><source media="(prefers-color-scheme: light)" srcset="profile/cards/footer-light.svg"><img src="profile/cards/footer-dark.svg" alt="git push origin main. Everything up-to-date." width="100%"></picture>
 
-### start here
-
-[**space-attack**](https://github.com/measymmetric/space-attack), my first Unity game for mobile. More in the pinned repositories below.
-
-[LinkedIn](https://www.linkedin.com/in/ankur-singh-3b736332/)
-
-<sub>Cards refresh every day from my real GitHub numbers.</sub>
-
+</div>
