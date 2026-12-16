@@ -7,7 +7,7 @@
 <picture><source media="(prefers-color-scheme: light)" srcset="profile/cards/stack-light.svg"><img src="profile/cards/stack-dark.svg" alt="My stack: JavaScript, TypeScript, React, Next.js, Node.js, PostgreSQL, Python, C#, Unity, HTML, CSS, Git, GitHub Actions, Vercel, Render, Claude API" width="100%"></picture>
 
 <picture><source media="(prefers-color-scheme: light)" srcset="profile/cards/stats-light.svg"><img src="profile/cards/stats-dark.svg" alt="My GitHub stats this year" width="49%"></picture>
-<picture><source media="(prefers-color-scheme: light)" srcset="profile/cards/languages-light.svg"><img src="profile/cards/languages-dark.svg" alt="The languages in my public repos" width="49%"></picture>
+<picture><source media="(prefers-color-scheme: light)" srcset="profile/cards/languages-light.svg"><img src="profile/cards/languages-dark.svg" alt="Tech stack I work with most: TypeScript, JavaScript, React, Next.js, Node.js" width="49%"></picture>
 
 <a href="https://github.com/measymmetric"><picture><source media="(prefers-color-scheme: light)" srcset="profile/cards/link-github-light.svg"><img src="profile/cards/link-github-dark.svg" alt="GitHub" width="23%"></picture></a>
 <a href="https://www.linkedin.com/in/ankur-singh-3b736332/"><picture><source media="(prefers-color-scheme: light)" srcset="profile/cards/link-linkedin-light.svg"><img src="profile/cards/link-linkedin-dark.svg" alt="LinkedIn" width="23%"></picture></a>
