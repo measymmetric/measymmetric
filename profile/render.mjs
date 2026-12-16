@@ -118,7 +118,7 @@ const FONT5x7 = {
 };
 
 function header(t, cfg, portrait) {
-  const c = new Card(FULL, 420, t, `${cfg.fullName}. ${cfg.role}. ${cfg.location}.`);
+  const c = new Card(FULL, 420, t, `${cfg.fullName}. ${(cfg.bio || [cfg.role]).join(' | ')}. ${cfg.location}.`);
   c.add(frame(c));
   // portrait: 40x40 squares, background squares stay empty, shades flip in light mode
   const cell = 340 / portrait.size, ox = 40, oy = 40;
@@ -165,9 +165,14 @@ function header(t, cfg, portrait) {
   c.extra += `@keyframes sweep{0%,55%{transform:translateX(-200px);opacity:0}60%{opacity:.5}88%{transform:translateX(${cols * step + 60}px);opacity:0}100%{transform:translateX(${cols * step + 60}px);opacity:0}}.sw{animation:sweep ${T}s linear 1 both}`;
   c.add(`<defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><clipPath id="cl"><rect x="${n2(gx)}" y="${gy}" width="${n2(cols * step)}" height="${n2(rows * step)}"/></clipPath></defs>`);
   c.add(`<g clip-path="url(#cl)"><rect x="${n2(gx)}" y="${gy}" width="140" height="${n2(rows * step)}" fill="url(#g)" opacity="0" class="sw"/></g>`);
-  const ty = gy + rows * step + 52;
-  c.add(`<g class="a ${c.anim('rise', 3.6)}">${c.text(gx, ty, cfg.role, { size: 24, weight: 600 })}</g>`);
-  c.add(`<g class="a ${c.anim('rise', 3.9)}">${rect(gx, ty + 22, 14, 14, t.accent, 3)}${c.text(gx + 24, ty + 35, cfg.location, { size: 18, color: t.muted })}</g>`);
+  const bio = cfg.bio || [cfg.role], ty = gy + rows * step + 42;
+  bio.forEach((line, i) => {
+    const y = ty + (i === 0 ? 0 : 30 + (i - 1) * 26);
+    const o = i === 0 ? { size: 24, weight: 600 } : i === 1 ? { size: 18 } : { size: 16, color: t.muted, mono: true };
+    c.add(`<g class="a ${c.anim('rise', 3.6 + i * 0.2)}">${c.text(gx, y, line, o)}</g>`);
+  });
+  const ly = ty + 30 + (bio.length - 1) * 26;
+  c.add(`<g class="a ${c.anim('rise', 3.6 + bio.length * 0.2)}">${rect(gx, ly - 13, 14, 14, t.accent, 3)}${c.text(gx + 24, ly, cfg.location, { size: 16, color: t.muted })}</g>`);
   return c;
 }
 
@@ -258,14 +263,28 @@ function stats(t, d) {
   return c;
 }
 
-function languages(t, cfg) {
-  const items = (cfg.focus || []).slice(0, 5);
-  const c = new Card(HALF, 440, t, `Tech stack I work with most: ${items.map(f => f.name).join(', ')}`);
-  c.add(frame(c) + title(c, 36, 56, 'tech stack', 'cat ~/focus'));
-  items.forEach((f, i) => {
-    const y = 96 + i * 64, x = 36;
-    c.add(`<g class="a ${c.anim('rise', 0.4 + i * 0.22)}">${rect(x, y, 48, 48, t.sq[0], 6, `stroke="${t.border}"`)}${logo(t, f.name, x + 24, y + 24, 28)}${c.text(x + 66, y + 31, f.name, { size: 19, weight: 600 })}${c.text(HALF - 36, y + 30, f.note, { size: 14, color: t.muted, anchor: 'end', mono: true })}</g>`);
-    if (i < items.length - 1) c.add(rect(x, y + 56, HALF - 72, 1, t.border, 0, `class="${c.anim('fade', 0.5 + i * 0.22)}"`));
+function languages(t, d, cfg) {
+  const hide = new Set(cfg.hideLanguages || []);
+  const entries = Object.entries(d.languages).filter(([k]) => !hide.has(k)).sort((a, b) => b[1] - a[1]);
+  const total = entries.reduce((a, e) => a + e[1], 0) || 1;
+  const top = entries.slice(0, 4).map(([k, v]) => [k, v / total]);
+  const rest = 1 - top.reduce((a, e) => a + e[1], 0);
+  if (rest > 0.0005) top.push(['other', rest]);
+  const c = new Card(HALF, 440, t, `Languages: ${top.map(([k, p]) => `${k} ${(p * 100).toFixed(1)}%`).join(', ')}`);
+  c.add(frame(c) + title(c, 36, 56, 'languages', ''));
+  const counts = top.map(([, p]) => Math.max(1, Math.round(p * 100)));
+  counts[0] -= counts.reduce((a, b) => a + b, 0) - 100;
+  const shades = [t.sq[3], t.text, t.sq[2], t.sq[1], t.muted];
+  const cells = counts.flatMap((n, i) => Array(n).fill(i));
+  const cs = 26, g = 4, ox = 36, oy = 92;
+  cells.forEach((li, k) => {
+    const col = k % 10, row = Math.floor(k / 10);
+    c.add(rect(ox + col * (cs + g), oy + row * (cs + g), cs, cs, t.sq[0], 4));
+    c.add(rect(ox + col * (cs + g), oy + row * (cs + g), cs, cs, shades[li], 4, `class="a ${c.anim('pop', 0.4 + k * 0.035)}"`));
+  });
+  top.forEach(([name, p], i) => {
+    const y = 120 + i * 44, x = 370;
+    c.add(`<g class="${c.anim('fade', 0.6 + i * 0.3)}">${rect(x, y - 15, 16, 16, shades[i], 3)}${c.text(x + 28, y, name.length > 11 ? name.slice(0, 10) + '.' : name, { size: 17 })}${c.text(HALF - 36, y, `${(p * 100).toFixed(1)}%`, { size: 16, color: t.muted, anchor: 'end' })}</g>`);
   });
   return c;
 }
@@ -309,10 +328,10 @@ function readme(cfg) {
   };
   return [
     '<div align="center">', '',
-    pic('header', `${cfg.fullName}. ${cfg.role}. ${cfg.location}.`, '100%'), '',
+    pic('header', `${cfg.fullName}. ${(cfg.bio || [cfg.role]).join(' | ')}. ${cfg.location}.`, '100%'), '',
     pic('about', 'About me, as a git log', '100%'), '',
     pic('stack', `My stack: ${cfg.stack.join(', ')}`, '100%'), '',
-    pic('stats', 'My GitHub stats this year', '49%') + '\n' + pic('languages', `Tech stack I work with most: ${(cfg.focus || []).map(f => f.name).join(', ')}`, '49%'), '',
+    pic('stats', 'My GitHub stats this year', '49%') + '\n' + pic('languages', 'The languages in my public repos', '49%'), '',
     cfg.links.map(l => pic(`link-${l.name.toLowerCase()}`, l.name, '23%', l.url)).join('\n'), '',
     pic('footer', 'git push origin main. Everything up-to-date.', '100%'), '',
     '</div>', '',
@@ -332,7 +351,7 @@ for (const [mode, t] of Object.entries(THEMES)) {
   seed = 11;
   const cards = {
     header: header(t, cfg, portrait), about: about(t, cfg), stack: stack(t, cfg),
-    stats: stats(t, d), languages: languages(t, cfg), footer: footer(t, d),
+    stats: stats(t, d), languages: languages(t, d, cfg), footer: footer(t, d),
   };
   cfg.links.forEach((l, i) => { cards[`link-${l.name.toLowerCase()}`] = linkButton(t, l.name, i); });
   for (const [name, c] of Object.entries(cards)) await writeFile(path.join(DIR, 'cards', `${name}-${mode}.svg`), await finish(c));

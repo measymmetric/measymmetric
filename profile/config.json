@@ -99,26 +99,21 @@
    "url": "https://www.linkedin.com/in/ankur-singh-3b736332/"
   }
  ],
- "focus": [
-  {
-   "name": "TypeScript",
-   "note": "language"
-  },
-  {
-   "name": "JavaScript",
-   "note": "language"
-  },
-  {
-   "name": "React",
-   "note": "UI library"
-  },
-  {
-   "name": "Next.js",
-   "note": "framework"
-  },
-  {
-   "name": "Node.js",
-   "note": "runtime"
-  }
+ "bio": [
+  "I am > I Was",
+  "Full-stack developer | Web apps, Unity games and AI workflows",
+  "React, Next.js, TypeScript, Node.js"
+ ],
+ "hideLanguages": [
+  "C#",
+  "ShaderLab",
+  "HLSL",
+  "Objective-C",
+  "Objective-C++",
+  "C++",
+  "C",
+  "GLSL",
+  "GAP",
+  "CMake"
  ]
 }
