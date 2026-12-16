@@ -265,17 +265,15 @@ function stats(t, d) {
 }
 
 function languages(t, d, cfg) {
-  const hide = new Set(cfg.hideLanguages || []);
-  const entries = Object.entries(d.languages).filter(([k]) => !hide.has(k)).sort((a, b) => b[1] - a[1]);
-  const total = entries.reduce((a, e) => a + e[1], 0) || 1;
-  const top = entries.slice(0, 4).map(([k, v]) => [k, v / total]);
-  const rest = 1 - top.reduce((a, e) => a + e[1], 0);
-  if (rest > 0.0005) top.push(['other', rest]);
-  const c = new Card(HALF, 440, t, `Languages: ${top.map(([k, p]) => `${k} ${(p * 100).toFixed(1)}%`).join(', ')}`);
-  c.add(frame(c) + title(c, 36, 56, 'languages', ''));
-  const counts = top.map(([, p]) => Math.max(1, Math.round(p * 100)));
+  // his own list, in his order; the squares show the order, not measured shares
+  const names = (cfg.languages || []).slice(0, 7);
+  const weights = [24, 19, 16, 13, 11, 9, 8].slice(0, names.length);
+  const sum = weights.reduce((a, b) => a + b, 0);
+  const counts = weights.map(w => Math.max(1, Math.round((w / sum) * 100)));
   counts[0] -= counts.reduce((a, b) => a + b, 0) - 100;
-  const shades = [t.sq[3], t.text, t.sq[2], t.sq[1], t.muted];
+  const c = new Card(HALF, 440, t, `Languages and tools I use most, in order: ${names.join(', ')}`);
+  c.add(frame(c) + title(c, 36, 56, 'languages', 'sort -r'));
+  const shades = [t.sq[4], t.sq[3], t.text, t.sq[2], t.sq[1], t.muted, t.border];
   const cells = counts.flatMap((n, i) => Array(n).fill(i));
   const cs = 26, g = 4, ox = 36, oy = 92;
   cells.forEach((li, k) => {
@@ -283,9 +281,9 @@ function languages(t, d, cfg) {
     c.add(rect(ox + col * (cs + g), oy + row * (cs + g), cs, cs, t.sq[0], 4));
     c.add(rect(ox + col * (cs + g), oy + row * (cs + g), cs, cs, shades[li], 4, `class="a ${c.anim('pop', 0.4 + k * 0.035)}"`));
   });
-  top.forEach(([name, p], i) => {
-    const y = 120 + i * 44, x = 370;
-    c.add(`<g class="${c.anim('fade', 0.6 + i * 0.3)}">${rect(x, y - 15, 16, 16, shades[i], 3)}${c.text(x + 28, y, name.length > 11 ? name.slice(0, 10) + '.' : name, { size: 17 })}${c.text(HALF - 36, y, `${(p * 100).toFixed(1)}%`, { size: 16, color: t.muted, anchor: 'end' })}</g>`);
+  names.forEach((name, i) => {
+    const y = 112 + i * 44, x = 370;
+    c.add(`<g class="${c.anim('fade', 0.6 + i * 0.25)}">${rect(x, y - 15, 16, 16, shades[i], 3, i === 6 ? `stroke="${t.muted}"` : '')}${c.text(x + 28, y, name, { size: 17 })}${c.text(HALF - 36, y, String(i + 1).padStart(2, '0'), { size: 14, color: t.muted, anchor: 'end', mono: true })}</g>`);
   });
   return c;
 }
@@ -332,7 +330,7 @@ function readme(cfg) {
     pic('header', `${cfg.fullName}. ${(cfg.bio || [cfg.role]).join(' | ')}. ${cfg.location}.`, '100%'), '',
     pic('about', 'About me, as a git log', '100%'), '',
     pic('stack', `My stack: ${cfg.stack.join(', ')}`, '100%'), '',
-    pic('stats', 'My GitHub stats this year', '49%') + '\n' + pic('languages', 'The languages in my public repos', '49%'), '',
+    pic('stats', 'My GitHub stats this year', '49%') + '\n' + pic('languages', `Languages and tools I use most: ${(cfg.languages || []).join(', ')}`, '49%'), '',
     cfg.links.map(l => pic(`link-${l.name.toLowerCase()}`, l.name, '23%', l.url)).join('\n'), '',
     pic('footer', 'git push origin main. Everything up-to-date.', '100%'), '',
     '</div>', '',

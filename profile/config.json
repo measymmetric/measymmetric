@@ -108,16 +108,13 @@
   "Full-stack developer | Web apps, Unity games and AI workflows",
   "React, Next.js, TypeScript, Node.js"
  ],
- "hideLanguages": [
-  "C#",
-  "ShaderLab",
-  "HLSL",
-  "Objective-C",
-  "Objective-C++",
-  "C++",
-  "C",
-  "GLSL",
-  "GAP",
-  "CMake"
+ "languages": [
+  "TypeScript",
+  "HTML",
+  "Tailwind CSS",
+  "Python",
+  "Next.js",
+  "PostgreSQL",
+  "C#"
  ]
 }
