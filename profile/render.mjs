@@ -222,6 +222,7 @@ function logo(t, name, cx, cy, size) {
   const s = size / 2;
   if (name === 'C#') return `<g transform="translate(${cx} ${cy})" fill="none" stroke="#9B4F96" stroke-width="2.4" stroke-linejoin="round"><polygon points="0,${-s} ${s * 0.87},${-s / 2} ${s * 0.87},${s / 2} 0,${s} ${-s * 0.87},${s / 2} ${-s * 0.87},${-s / 2}"/><text x="0" y="${n2(s * 0.35)}" font-size="${n2(s * 0.95)}" font-weight="700" fill="#9B4F96" stroke="none" text-anchor="middle">C#</text></g>`;
   if (name === 'LinkedIn') return `<g transform="translate(${n2(cx - s)} ${n2(cy - s)})">${rect(0, 0, size, size, '#0A66C2', size * 0.15)}<text x="${n2(s)}" y="${n2(size * 0.74)}" font-size="${n2(size * 0.62)}" font-weight="700" fill="#fff" text-anchor="middle">in</text></g>`;
+  if (name === 'Website') return `<g transform="translate(${cx} ${cy})" fill="none" stroke="${t.accent}" stroke-width="2.2"><circle r="${n2(s * 0.92)}"/><ellipse rx="${n2(s * 0.4)}" ry="${n2(s * 0.92)}"/><line x1="${n2(-s * 0.92)}" x2="${n2(s * 0.92)}"/><path d="M${n2(-s * 0.8)} ${n2(-s * 0.45)}H${n2(s * 0.8)}M${n2(-s * 0.8)} ${n2(s * 0.45)}H${n2(s * 0.8)}"/></g>`;
   if (name === 'Email') return `<g transform="translate(${n2(cx - s)} ${n2(cy - s * 0.7)})" fill="none" stroke="${t.text}" stroke-width="2.2">${rect(0, 0, size, size * 0.7, 'none', 3, `stroke="${t.text}" stroke-width="2.2"`)}<polyline points="0,0 ${s},${n2(size * 0.4)} ${size},0"/></g>`;
   return rect(cx - s, cy - s, size, size, t.accent, 4);
 }
