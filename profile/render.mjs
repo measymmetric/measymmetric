@@ -258,27 +258,14 @@ function stats(t, d) {
   return c;
 }
 
-function languages(t, d) {
-  const entries = Object.entries(d.languages).sort((a, b) => b[1] - a[1]);
-  const total = entries.reduce((a, e) => a + e[1], 0) || 1;
-  const top = entries.slice(0, 4).map(([k, v]) => [k, v / total]);
-  const rest = 1 - top.reduce((a, e) => a + e[1], 0);
-  if (rest > 0.0005) top.push(['other', rest]);
-  const c = new Card(HALF, 440, t, `Languages: ${top.map(([k, p]) => `${k} ${(p * 100).toFixed(1)}%`).join(', ')}`);
-  c.add(frame(c) + title(c, 36, 56, 'languages', ''));
-  const counts = top.map(([, p]) => Math.max(1, Math.round(p * 100)));
-  counts[0] -= counts.reduce((a, b) => a + b, 0) - 100;
-  const shades = [t.sq[3], t.text, t.sq[2], t.sq[1], t.muted];
-  const cells = counts.flatMap((n, i) => Array(n).fill(i));
-  const cs = 26, g = 4, ox = 36, oy = 92;
-  cells.forEach((li, k) => {
-    const col = k % 10, row = Math.floor(k / 10);
-    c.add(rect(ox + col * (cs + g), oy + row * (cs + g), cs, cs, t.sq[0], 4));
-    c.add(rect(ox + col * (cs + g), oy + row * (cs + g), cs, cs, shades[li], 4, `class="a ${c.anim('pop', 0.4 + k * 0.035)}"`));
-  });
-  top.forEach(([name, p], i) => {
-    const y = 120 + i * 44, x = 370;
-    c.add(`<g class="${c.anim('fade', 0.6 + i * 0.3)}">${rect(x, y - 15, 16, 16, shades[i], 3)}${c.text(x + 28, y, name.length > 11 ? name.slice(0, 10) + '.' : name, { size: 17 })}${c.text(HALF - 36, y, `${(p * 100).toFixed(1)}%`, { size: 16, color: t.muted, anchor: 'end' })}</g>`);
+function languages(t, cfg) {
+  const items = (cfg.focus || []).slice(0, 5);
+  const c = new Card(HALF, 440, t, `Tech stack I work with most: ${items.map(f => f.name).join(', ')}`);
+  c.add(frame(c) + title(c, 36, 56, 'tech stack', 'cat ~/focus'));
+  items.forEach((f, i) => {
+    const y = 96 + i * 64, x = 36;
+    c.add(`<g class="a ${c.anim('rise', 0.4 + i * 0.22)}">${rect(x, y, 48, 48, t.sq[0], 6, `stroke="${t.border}"`)}${logo(t, f.name, x + 24, y + 24, 28)}${c.text(x + 66, y + 31, f.name, { size: 19, weight: 600 })}${c.text(HALF - 36, y + 30, f.note, { size: 14, color: t.muted, anchor: 'end', mono: true })}</g>`);
+    if (i < items.length - 1) c.add(rect(x, y + 56, HALF - 72, 1, t.border, 0, `class="${c.anim('fade', 0.5 + i * 0.22)}"`));
   });
   return c;
 }
@@ -325,7 +312,7 @@ function readme(cfg) {
     pic('header', `${cfg.fullName}. ${cfg.role}. ${cfg.location}.`, '100%'), '',
     pic('about', 'About me, as a git log', '100%'), '',
     pic('stack', `My stack: ${cfg.stack.join(', ')}`, '100%'), '',
-    pic('stats', 'My GitHub stats this year', '49%') + '\n' + pic('languages', 'The languages in my public repos', '49%'), '',
+    pic('stats', 'My GitHub stats this year', '49%') + '\n' + pic('languages', `Tech stack I work with most: ${(cfg.focus || []).map(f => f.name).join(', ')}`, '49%'), '',
     cfg.links.map(l => pic(`link-${l.name.toLowerCase()}`, l.name, '23%', l.url)).join('\n'), '',
     pic('footer', 'git push origin main. Everything up-to-date.', '100%'), '',
     '</div>', '',
@@ -345,7 +332,7 @@ for (const [mode, t] of Object.entries(THEMES)) {
   seed = 11;
   const cards = {
     header: header(t, cfg, portrait), about: about(t, cfg), stack: stack(t, cfg),
-    stats: stats(t, d), languages: languages(t, d), footer: footer(t, d),
+    stats: stats(t, d), languages: languages(t, cfg), footer: footer(t, d),
   };
   cfg.links.forEach((l, i) => { cards[`link-${l.name.toLowerCase()}`] = linkButton(t, l.name, i); });
   for (const [name, c] of Object.entries(cards)) await writeFile(path.join(DIR, 'cards', `${name}-${mode}.svg`), await finish(c));

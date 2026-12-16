@@ -98,5 +98,27 @@
    "name": "LinkedIn",
    "url": "https://www.linkedin.com/in/ankur-singh-3b736332/"
   }
+ ],
+ "focus": [
+  {
+   "name": "TypeScript",
+   "note": "language"
+  },
+  {
+   "name": "JavaScript",
+   "note": "language"
+  },
+  {
+   "name": "React",
+   "note": "UI library"
+  },
+  {
+   "name": "Next.js",
+   "note": "framework"
+  },
+  {
+   "name": "Node.js",
+   "note": "runtime"
+  }
  ]
 }
